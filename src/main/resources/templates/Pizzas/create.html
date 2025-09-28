@@ -22,24 +22,12 @@
             <h1 class="text-center py-3">Pizza</h1>
             <hr />
 
-            <!--
-            Collega il form all’oggetto pizza passato dal controller (model.addAttribute("pizza", new Pizza()))
-            Imposta l’azione del form: quando viene inviato, fa una POST a /pizzas/create
-            -->
             <form id="pizza-form" th:object="${pizza}" th:action="@{/pizzas/create}" method="post">
 
-                <!--
-                Mostra la lista solo se ci sono errori di validazione
-                * significa “qualsiasi campo” → quindi controlla se qualunque campo ha errori
-                -->
                 <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
 
                     <ul>
-                        <!--
-                        Itera su tutti gli errori presenti nel form
-                        Per ogni errore, crea un <li> con il messaggio corrispondente
-                        th:text="${err}" sostituisce "Input is incorrect" con il messaggio reale (es. "name cannot be blank"
-                        -->
+
                         <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
 
                     </ul>
@@ -53,20 +41,10 @@
                         <div class="row gy-2">
                             <div class="col-12">
 
-                                <!-- serve per gestire il campo di input del nome di una pizza, con validazione visiva e messaggi di errore -->
                                 <label class="form-label" for="name">Name</label>
                                 
-                                <!--
-                                th:field="*{name}" collega il campo al valore pizza.name (grazie al th:object="${pizza}" nel form)
-                                Se ci sono errori di validazione su name, Thymeleaf aggiunge la classe is-invalid (grazie a th:errorClass)
-                                -->
                                 <input id="name" type="text" class="form-control" th:field="*{name}" th:errorClass="is-invalid">
                                 
-                                <!--
-                                th:if="${#fields.hasErrors('name')}" → mostra il blocco solo se ci sono errori sul campo name
-                                th:each="err : ${#fields.errors('name')}" → cicla su tutti gli errori associati a name
-                                th:text="${err}" → mostra il messaggio di errore (es. "name cannot be blank"
-                                -->
                                 <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">
                                     
                                     <ul>

@@ -22,19 +22,6 @@
             <h1 class="text-center py-3">Pizza</h1>
             <hr />
 
-            <!-- 
-            un form per modificare una pizza esistente 
-            th:object="${pizza}"
-            Collega il form all’oggetto pizza passato dal controller
-            Permette di usare th:field="*{...}" per legare i campi del form alle proprietà dell’oggetto
-            🔹 th:action="@{/pizzas/edit/{id}(id=${pizza.id})}"
-            Genera dinamicamente l’URL di destinazione del form
-            Se pizza.id = 3, l’URL sarà /pizzas/edit/3
-            Questo attiva il metodo @PostMapping("/pizzas/edit/{id}") nel controller
-            🔹 method="post"
-            Specifica che il form invia i dati con una richiesta HTTP POST
-            Usato per modificare dati in modo sicuro
-            -->
             <form id="pizza-form" th:object="${pizza}" th:action="@{/pizzas/edit/{id}(id=${pizza.id})}" method="post">
 
                 <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
@@ -54,7 +41,6 @@
 
                                 <label class="form-label" for="name">Name</label>
 
-                                <!-- attributo readonly serve per rendere input solo leggibile -->
                                 <input id="name" type="text" class="form-control" th:field="*{name}" th:errorClass="is-invalid" readonly>
                                 
                                 <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">

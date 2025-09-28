@@ -14,51 +14,28 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 
-// serve per definire una classe come entità JPA, ogni istanza della classe corrisponde ad una riga della tabella del db -- JPA --
 @Entity
-// serve per personalizzare la mappatura tra la classe e la tabella del database, specifico il nome della tabella -- JPA --
 @Table(name = "pizzas")
 public class Pizza {
 
-
-
     // fields
-
-
-    // indica che il campo è la chiave primaria dell'entità -- JPA --
     @Id
-    // dice a JPA di delegare al db di generare automaticamente il valore, auto-incremento -- JPA --
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-
-    /*
-    fanno parte di Jakarta Bean Validation
-    Servono a garantire che i dati inseriti dall’utente siano corretti prima di essere salvati nel database
-    */
-    /*
-    @NotNull → il campo non può essere null
-    @NotBlank → il campo non può essere vuoto o solo spazi
-    */
     @NotBlank(message = "name cannot be blank, is mandatory")
     @NotNull(message = "name cannot be null, is mandatory")
     private String name;
 
-    // Limita la lunghezza massima della descrizione
     @Size(max = 255, message="description length max 255 char")
     private String description;
 
-    // verifica che l’URL inizi con http:// o https://
     @Pattern(regexp = "^(http|https)://.*$", message = "Must be a valid url")
     private String url;
 
-    // @DecimalMin("0.00") → assicura che il prezzo sia almeno 0.00
     @DecimalMin("0.00")
     @NotNull(message = "price cannot be null, is mandatory")
     private BigDecimal price;
-
-
-
 
 
     // getters
@@ -82,8 +59,6 @@ public class Pizza {
         return id;
     }
     
-
-
 
     // setters
     public void setName(String name) {

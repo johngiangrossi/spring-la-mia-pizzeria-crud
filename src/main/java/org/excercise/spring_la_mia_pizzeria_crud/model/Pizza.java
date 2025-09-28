@@ -7,33 +7,58 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 
-/*
-    Una pizza avrà le seguenti informazioni :
-    - un nome
-    - una descrizione
-    - una foto (url)
-    - un prezzo
-*/
-
+// serve per definire una classe come entità JPA, ogni istanza della classe corrisponde ad una riga della tabella del db -- JPA --
 @Entity
+// serve per personalizzare la mappatura tra la classe e la tabella del database, specifico il nome della tabella -- JPA --
 @Table(name = "pizzas")
 public class Pizza {
 
+
+
     // fields
 
+
+    // indica che il campo è la chiave primaria dell'entità -- JPA --
     @Id
+    // dice a JPA di delegare al db di generare automaticamente il valore, auto-incremento -- JPA --
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+
+    /*
+    fanno parte di Jakarta Bean Validation
+    Servono a garantire che i dati inseriti dall’utente siano corretti prima di essere salvati nel database
+    */
+    /*
+    @NotNull → il campo non può essere null
+    @NotBlank → il campo non può essere vuoto o solo spazi
+    */
+    @NotBlank(message = "name cannot be blank, is mandatory")
+    @NotNull(message = "name cannot be null, is mandatory")
     private String name;
 
+    // Limita la lunghezza massima della descrizione
+    @Size(max = 255, message="description length max 255 char")
     private String description;
 
-    private String URL;
+    // verifica che l’URL inizi con http:// o https://
+    @Pattern(regexp = "^(http|https)://.*$", message = "Must be a valid url")
+    private String url;
 
+    // @DecimalMin("0.00") → assicura che il prezzo sia almeno 0.00
+    @DecimalMin("0.00")
+    @NotNull(message = "price cannot be null, is mandatory")
     private BigDecimal price;
+
+
+
 
 
     // getters
@@ -45,8 +70,8 @@ public class Pizza {
         return description;
     }
     
-    public String getURL() {
-        return URL;
+    public String getUrl() {
+        return url;
     }
 
     public BigDecimal getPrice() {
@@ -57,6 +82,9 @@ public class Pizza {
         return id;
     }
     
+
+
+
     // setters
     public void setName(String name) {
         this.name = name;
@@ -66,8 +94,8 @@ public class Pizza {
         this.description = description;
     }
 
-    public void setURL(String uRL) {
-        URL = uRL;
+    public void setUrl(String url) {
+        this.url = url;
     }
 
     public void setPrice(BigDecimal price) {
@@ -77,6 +105,4 @@ public class Pizza {
     public void setId(Integer id) {
         this.id = id;
     }
-
-    
 }
